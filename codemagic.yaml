@@ -1,0 +1,25 @@
+workflows:
+  android-workflow:
+    name: Android Build
+    instance_type: linux_x2   # اجرای ارزان روی لینوکس
+    environment:
+      vars:
+        JAVA_VERSION: 17
+        ANDROID_SDK_ROOT: /opt/android-sdk-linux
+
+    scripts:
+      - name: Make gradlew executable
+        script: chmod +x gradlew
+
+      - name: Clean project
+        script: ./gradlew clean
+
+      - name: Build Debug APK
+        script: ./gradlew assembleDebug
+
+      - name: Build Release APK
+        script: ./gradlew assembleRelease
+
+    artifacts:
+      - app/build/outputs/**/*.apk
+      - app/build/outputs/**/*.aab
